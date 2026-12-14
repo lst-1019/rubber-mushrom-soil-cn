@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="基于 vegan 官方示例数据的可复现群落生态学分析：预处理、多样性、排序、PERMANOVA、方差分解与证据约束结论。">
+  <title>vegan 群落分析实验室</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>VEGAN COMMUNITY LAB</span>
+      </a>
+      <div class="nav-links">
+        <a href="#evidence">结果</a>
+        <a href="#interactive">交互图表</a>
+        <a href="#workflow">分析路线</a>
+        <a href="#reproduction">官方复现</a>
+        <a href="#gallery">图库</a>
+        <a href="report.html">完整报告</a>
+        <a href="https://github.com/lst-1019/rubber-mushrom-soil-cn" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Reproducible Community Ecology</p>
+            <h1>从群落表到<br>可复核的证据</h1>
+            <p class="hero-copy">
+              使用 vegan 官方示例数据完成预处理、多样性、排序、PERMANOVA、CCA、
+              方差分解与物种贡献分析，并把 48 项确定性结果逐一对回官方文档。
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="report.html">查看完整 HTML 报告</a>
+              <a class="button" href="downloads/run-vegan-case-study.R">下载复现脚本</a>
+            </div>
+          </div>
+
+          <aside class="hero-panel" aria-label="分析范围">
+            <h2>本次分析覆盖</h2>
+            <ul class="check-list">
+              <li>数据完整性与零值结构检查</li>
+              <li>Hellinger、CLR/RCLR 与距离选择</li>
+              <li>Alpha/Beta 多样性、稀化与累积曲线</li>
+              <li>NMDS、DCA、CCA 与 PERMDISP</li>
+              <li>PERMANOVA、方差分解与 SIMPER</li>
+              <li>证据边界与不可因果化的表述</li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="metrics" aria-label="关键结果">
+          <div class="metric"><strong>48 / 48</strong><span>确定性数值核对一致</span></div>
+          <div class="metric"><strong>0.1183</strong><span>Dune NMDS stress</span></div>
+          <div class="metric"><strong>58.12%</strong><span>PERMANOVA 模型 R²</span></div>
+          <div class="metric"><strong>4.25e−5</strong><span>最大绝对差（舍入）</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="evidence">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Evidence First</p>
+            <h2>三项主要证据</h2>
+          </div>
+          <p>
+            每项结论都先说明检验方法与效应量，再限定其能够支持的生态学解释。
+          </p>
+        </div>
+
+        <div class="finding-grid">
+          <article class="finding">
+            <span class="label">Community Structure</span>
+            <h3>Management 与 A1 和群落差异显著相关</h3>
+            <p>
+              顺序 PERMANOVA 中 Management 的 R²=0.342、P=0.002；A1 的 R²=0.103、P=0.019；
+              交互项未达到显著水平。PERMDISP 未显示离散度差异。
+            </p>
+          </article>
+
+          <article class="finding">
+            <span class="label">Constrained Ordination</span>
+            <h3>控制 Moisture 后 Management 仍保留边际信号</h3>
+            <p>
+              偏 CCA 总体 P=0.013；Management 边际 P=0.012；A1 边际 P=0.059。
+              方差分解中 Management 与 Moisture 的唯一 adjusted R² 接近，而 A1 较低。
+            </p>
+          </article>
+
+          <article class="finding">
+            <span class="label">Taxon Contribution</span>
+            <h3>SF–NM 的群落差异最大</h3>
+            <p>
+              平均 Bray-Curtis 差异为 0.772。Poatriv、Alopgeni、Agrostol 的贡献居前，
+              但贡献值不是物种因果效应。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="interactive">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Interactive Evidence</p>
+            <h2>交互图表</h2>
+          </div>
+          <p>
+            NMDS 可按管理组筛选；PERMANOVA 和 BCI 多样性图展示对应的效应量与平均值。
+          </p>
+        </div>
+
+        <div class="chart-layout">
+          <article class="chart-card wide">
+            <h3>Dune 群落 NMDS</h3>
+            <p class="chart-note">Bray-Curtis，二维，stress = 0.1183。点击分组可显示或隐藏对应样点与外包凸包。</p>
+            <div class="legend" role="group" aria-label="NMDS 管理分组">
+              <button type="button" data-group="BF" aria-pressed="true"><span class="swatch" style="background: var(--viz-series-1);"></span>BF</button>
+              <button type="button" data-group="HF" aria-pressed="true"><span class="swatch" style="background: var(--viz-series-2);"></span>HF</button>
+              <button type="button" data-group="NM" aria-pressed="true"><span class="swatch" style="background: var(--viz-series-3);"></span>NM</button>
+              <button type="button" data-group="SF" aria-pressed="true"><span class="swatch" style="background: var(--viz-series-4);"></span>SF</button>
+            </div>
+            <div id="nmds-chart" class="chart">
+              <img class="chart-fallback" src="assets/figures/03-dune-nmds.png" alt="Dune 群落 NMDS，按 Management 分组">
+            </div>
+          </article>
+
+          <article class="chart-card wide">
+            <h3>PERMANOVA 顺序解释量</h3>
+            <p class="chart-note">R² 表示各类项对 Bray-Curtis 距离平方和的解释比例。</p>
+            <div id="r2-chart" class="chart">
+              <div class="chart-fallback">
+                <p><b>Management</b>：R² = 0.342</p>
+                <p><b>A1</b>：R² = 0.103</p>
+                <p><b>Management × A1</b>：R² = 0.137</p>
+                <p><b>Residual</b>：R² = 0.419</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="chart-grid">
+          <article class="chart-card">
+            <h3>BCI 各生境平均 Shannon 多样性</h3>
+            <p class="chart-note">基于 50 个 BCI 样地的平均值；详细稀化结果见完整报告。</p>
+            <div id="alpha-chart" class="chart">
+              <img class="chart-fallback" src="assets/figures/02-bci-alpha-by-habitat.png" alt="BCI 五个生境的平均 Shannon 多样性">
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <h3>Mite 方差分解</h3>
+            <p class="chart-note">Environment 与 PCNM 的 adjusted R²；共享成分占主导。</p>
+            <img src="assets/figures/06-mite-varpart.png" alt="Mite 群落 Environment 与 PCNM 方差分解 Venn 图">
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="workflow">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Reproducible Workflow</p>
+            <h2>七步分析路线</h2>
+          </div>
+          <p>
+            从表格结构出发，每一步明确数据要求、方法选择、结果形式和可下的结论。
+          </p>
+        </div>
+
+        <div class="pipeline" aria-label="分析步骤">
+          <div class="step"><b>01 Validate</b><span>检查样本、特征、空行、全零列、缺失与数值范围。</span></div>
+          <div class="step"><b>02 Transform</b><span>按问题选择 Hellinger、Wisconsin、CLR/RCLR 或 0/1 变换。</span></div>
+          <div class="step"><b>03 Distance</b><span>选择并记录 Bray-Curtis、Jaccard 或 Robust Aitchison。</span></div>
+          <div class="step"><b>04 Explore</b><span>计算 α/β 多样性、稀化、累积曲线与样地异质性。</span></div>
+          <div class="step"><b>05 Test</b><span>用 PERMANOVA 检验距离矩阵差异，并以 PERMDISP 检查离散度。</span></div>
+          <div class="step"><b>06 Ordinate</b><span>用 NMDS/DCA 描述结构，以 CCA/RDA 检验先验约束。</span></div>
+          <div class="step"><b>07 Conclude</b><span>结合效应量、置换检验和设计边界，区分关联与因果。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reproduction">
+      <div class="container">
+        <div class="verification">
+          <article class="verification-card">
+            <p class="eyebrow">Official Reproduction</p>
+            <div class="big">48 / 48</div>
+            <p>与官方保存输出一致的确定性数值检查。</p>
+            <p>最大绝对差：4.25 × 10⁻⁵，来源为官方表格的有限小数位舍入。</p>
+          </article>
+
+          <article class="verification-card">
+            <h3>核对项目</h3>
+            <table class="result-table">
+              <thead>
+                <tr><th>分析</th><th>核对内容</th><th>状态</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>BCI diversity</td><td>α、γ、γ/α−1</td><td>15 / 15</td></tr>
+                <tr><td>DCA</td><td>varespec 四轴特征值</td><td>4 / 4</td></tr>
+                <tr><td>NMDS</td><td>dune stress</td><td>1 / 1</td></tr>
+                <tr><td>PERMANOVA</td><td>R² 与 pseudo-F</td><td>8 / 8</td></tr>
+                <tr><td>PERMDISP</td><td>总体离散度 F 统计量</td><td>1 / 1</td></tr>
+                <tr><td>CCA / envfit</td><td>惯量、特征值、r²</td><td>10 / 10</td></tr>
+                <tr><td>varpart / SIMPER</td><td>adjusted R² 与物种贡献</td><td>9 / 9</td></tr>
+              </tbody>
+            </table>
+            <p class="notice">
+              置换 P 值依赖随机种子与版本，不作逐位相等比较；其显著性模式与官方示例一致。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Analysis Gallery</p>
+            <h2>完整图表</h2>
+          </div>
+          <p>所有图表使用 vegan 文档中的函数生成，未改写原始分析方法。</p>
+        </div>
+
+        <div class="gallery">
+          <figure>
+            <img src="assets/figures/01-bci-rarefaction.png" alt="BCI 样地稀化曲线" loading="lazy">
+            <figcaption>BCI 稀化曲线：统一样本量至 340 个个体，用于比较不同样地丰富度。</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/figures/04-dune-partial-cca.png" alt="Dune 偏 CCA 排序图" loading="lazy">
+            <figcaption>偏 CCA：在条件化 Moisture 后展示 A1 和 Management 的约束结构。</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/figures/05-dune-permdips.png" alt="Dune PERMDISP 图" loading="lazy">
+            <figcaption>PERMDISP：比较各管理组到空间中位数的距离，未发现总体离散度差异。</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/figures/07-dune-simper.png" alt="Dune SIMPER 物种贡献图" loading="lazy">
+            <figcaption>SIMPER：六个管理组两两比较中对平均 Bray-Curtis 差异贡献最大的物种。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="use">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Run Locally</p>
+            <h2>复现这套分析</h2>
+          </div>
+          <p>下载脚本后使用本机 R 与 vegan 运行，所有表格、图片和 RDS 结果都会重新生成。</p>
+        </div>
+
+        <pre class="code-card"><code>&amp; 'C:\Program Files\R\R-4.6.1\bin\Rscript.exe' --vanilla `
+  'downloads/run-vegan-case-study.R' `
+  'outputs/vegan-official-reproduction'</code></pre>
+
+        <div class="resource-grid">
+          <a class="resource" href="report.html">
+            <b>完整报告</b>
+            <span>包含 48 项官方复现核对表。</span>
+          </a>
+          <a class="resource" href="downloads/run-vegan-case-study.R">
+            <b>R 脚本</b>
+            <span>完整分析与图表生成代码。</span>
+          </a>
+          <a class="resource" href="assets/data/official-reproduction-comparison.csv">
+            <b>复现对比 CSV</b>
+            <span>官方值、复现值、绝对差与状态。</span>
+          </a>
+          <a class="resource" href="https://github.com/lst-1019/rubber-mushrom-soil-cn">
+            <b>GitHub 仓库</b>
+            <span>Skill 与站点源代码。</span>
+          </a>
+        </div>
+
+        <p class="notice">
+          本网站使用 vegan 自带教学示例，仅验证方法学流程。真实橡胶林—食用菌研究仍需使用实际采样数据，并以操纵实验、同位素示踪、功能基因或过程速率验证机制。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      vegan Community Analysis · 官方示例复现与证据约束分析
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
