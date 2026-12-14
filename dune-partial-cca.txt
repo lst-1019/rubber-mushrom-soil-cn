@@ -1,0 +1,19 @@
+
+Call: cca(formula = dune ~ A1 + Management + Condition(Moisture), data = dune.env)
+
+              Inertia Proportion Rank
+Total          2.1153     1.0000     
+Conditional    0.6283     0.2970    3
+Constrained    0.5109     0.2415    4
+Unconstrained  0.9761     0.4615   12
+
+Inertia is scaled Chi-square
+
+Eigenvalues for constrained axes:
+   CCA1    CCA2    CCA3    CCA4 
+0.24932 0.12090 0.08160 0.05904 
+
+Eigenvalues for unconstrained axes:
+    CA1     CA2     CA3     CA4     CA5     CA6     CA7     CA8     CA9    CA10    CA11    CA12 
+0.30637 0.13191 0.11516 0.10947 0.07724 0.07575 0.04871 0.03758 0.03106 0.02102 0.01254 0.00928 
+

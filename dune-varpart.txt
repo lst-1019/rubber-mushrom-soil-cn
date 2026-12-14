@@ -1,0 +1,42 @@
+
+Partition of variance in RDA 
+
+Call: varpart(Y = dune, X = ~A1, ~Moisture, ~Management, data = dune.env, transfo = "hellinger")
+Species transformation:  hellinger
+Explanatory tables:
+X1:  ~A1
+X2:  ~Moisture
+X3:  ~Management 
+
+No. of explanatory tables: 3 
+Total variation (SS): 10.562 
+            Variance: 0.5559 
+No. of observations: 20 
+
+Partition table:
+                      Df R.square Adj.R.square Testable
+[a+d+f+g] = X1         1  0.12979      0.08145     TRUE
+[b+d+e+g] = X2         3  0.34442      0.22150     TRUE
+[c+e+f+g] = X3         3  0.29986      0.16858     TRUE
+[a+b+d+e+f+g] = X1+X2  4  0.38544      0.22156     TRUE
+[a+c+d+e+f+g] = X1+X3  4  0.38563      0.22180     TRUE
+[b+c+d+e+f+g] = X2+X3  6  0.53701      0.32332     TRUE
+[a+b+c+d+e+f+g] = All  7  0.58148      0.33735     TRUE
+Individual fractions                                   
+[a] = X1 | X2+X3       1               0.01402     TRUE
+[b] = X2 | X1+X3       3               0.11555     TRUE
+[c] = X3 | X1+X2       3               0.11579     TRUE
+[d]                    0               0.03919    FALSE
+[e]                    0               0.02457    FALSE
+[f]                    0              -0.01396    FALSE
+[g]                    0               0.04219    FALSE
+[h] = Residuals                        0.66265    FALSE
+Controlling 1 table X                                  
+[a+d] = X1 | X3        1               0.05322     TRUE
+[a+f] = X1 | X2        1               0.00006     TRUE
+[b+d] = X2 | X3        3               0.15474     TRUE
+[b+e] = X2 | X1        3               0.14012     TRUE
+[c+e] = X3 | X1        3               0.14035     TRUE
+[c+f] = X3 | X2        3               0.10182     TRUE
+---
+Use function 'rda' to test significance of fractions of interest

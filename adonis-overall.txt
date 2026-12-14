@@ -1,0 +1,11 @@
+Permutation test for adonis under reduced model
+Permutation: free
+Number of permutations: 999
+
+adonis2(formula = dune ~ Management * A1, data = dune.env, permutations = 999)
+         Df SumOfSqs      R2      F Pr(>F)   
+Model     7   2.4987 0.58122 2.3792  0.002 **
+Residual 12   1.8004 0.41878                 
+Total    19   4.2990 1.00000                 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1

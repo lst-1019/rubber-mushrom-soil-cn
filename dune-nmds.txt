@@ -1,0 +1,17 @@
+
+Call:
+metaMDS(comm = dune, distance = "bray", k = 2, try = 20, trymax = 20,      trace = FALSE) 
+
+global Multidimensional Scaling using monoMDS
+
+Data:     dune 
+Distance: bray 
+
+Dimensions: 2 
+Stress:     0.1183186 
+Stress type 1, weak ties
+Best solution was repeated 4 times in 20 tries
+The best solution was from try 14 (random start)
+Scaling: centring, PC rotation, halfchange scaling 
+Species: expanded scores based on 'dune' 
+

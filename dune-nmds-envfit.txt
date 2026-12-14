@@ -1,0 +1,33 @@
+
+***VECTORS
+
+     NMDS1   NMDS2     r2 Pr(>r)  
+A1 0.96474 0.26322 0.3649  0.022 *
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Permutation: free
+Number of permutations: 999
+
+***FACTORS:
+
+Centroids:
+               NMDS1   NMDS2
+Moisture1    -0.5101 -0.0403
+Moisture2    -0.3938  0.0139
+Moisture4     0.2765 -0.4033
+Moisture5     0.6561  0.1476
+ManagementBF -0.4534 -0.0102
+ManagementHF -0.2636 -0.1282
+ManagementNM  0.2958  0.5790
+ManagementSF  0.1506 -0.4670
+
+Goodness of fit:
+               r2 Pr(>r)    
+Moisture   0.5014  0.001 ***
+Management 0.4134  0.008 ** 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+Permutation: free
+Number of permutations: 999
+
+

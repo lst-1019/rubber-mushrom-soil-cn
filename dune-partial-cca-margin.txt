@@ -1,0 +1,12 @@
+Permutation test for cca under reduced model
+Marginal effects of terms
+Permutation: free
+Number of permutations: 999
+
+Model: cca(formula = dune ~ A1 + Management + Condition(Moisture), data = dune.env)
+           Df ChiSquare      F Pr(>F)  
+A1          1   0.13679 1.6817  0.059 .
+Management  3   0.39543 1.6205  0.012 *
+Residual   12   0.97610                
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1

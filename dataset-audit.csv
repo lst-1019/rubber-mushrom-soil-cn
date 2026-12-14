@@ -1,0 +1,5 @@
+"dataset","samples","features","minimum","maximum","zero_proportion","empty_samples","empty_features"
+"dune",20,30,0,9,0.671666666666667,0,0
+"BCI",50,225,0,247,0.596533333333333,0,0
+"varespec",24,44,0,84.3,0.418560606060606,0,0
+"mite",70,35,0,723,0.568163265306122,0,0

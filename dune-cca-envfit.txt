@@ -1,0 +1,20 @@
+
+***VECTORS
+
+         CA1       CA2     r2
+A1 -0.998160 -0.060614 0.3104
+
+***FACTORS:
+
+Centroids:
+              CA1     CA2
+Moisture1  0.7484  0.1423
+Moisture2  0.4652  0.2156
+Moisture4 -0.1827  0.7315
+Moisture5 -1.1143 -0.5708
+
+Goodness of fit:
+             r2
+Moisture 0.4113
+
+
