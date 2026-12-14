@@ -1,0 +1,6 @@
+interface:
+  display_name: "vegan 群落分析"
+  short_description: "基于官方 vegan 文档的群落分析、统计检验与可视化"
+  default_prompt: "Use $vegan-community-analysis to analyze and visualize my community table with documented vegan methods."
+policy:
+  allow_implicit_invocation: true
